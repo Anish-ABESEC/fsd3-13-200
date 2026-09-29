@@ -1,3 +1,4 @@
+<!-- THIS IS FOR REVISION --> 
 localhost -URL
 127.0.0.1 -IP address
 
@@ -76,15 +77,28 @@ reviews : 321
 }
 ```
 
+## Headers 
+ - header is used to tell the client, the type of data sent by the server it may be html file, json file/data, plain text file, css file, any tokens[for logged in]
+ - Types
+ 1. text/plain -> text file
+ 2. text/html -> html contents/file
+ 3. application/json -> json contents/file
+ 4. text/css -> stylesheet
+ 5. application/form data -> for uploading file
+ 6. application/auth -> for tokens
+the headers can be set by res object at server side by two ways-
 
-## Headers
-- headers is used to tell client the tyope of data send by the server . it may be HTML files,JSON data      plain ,text files , CSS files any tokens(for login) 
+1. res.setHeader
+2. res.write
 
-1. text/plain -> text file
-2. text/html -> html contents/files 
-3. application/json -> contents/file
-4. text/css -> stylesheet
-5. application/auth -> for tokens 
-   the headers can be set by  res object at server side by two ways
+# GET
+- if no parameter pass to the server and we receive all items.
 
-   <!-- THIS IS FOR REVISION -->
+# POST
+- To add record we pass the value from body section in JSON format of API tester[echo API].
+  
+# DELETE
+- To delete any product we pass parameter that is id of the product from URL[url/id (id is parameter)]
+
+# PUT/PATCH 
+- To update the product, here we pass the id from URL and data to update from body.

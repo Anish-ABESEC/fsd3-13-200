@@ -2,7 +2,7 @@
   "name": "lab3",
   "version": "1.0.0",
   "description": "localhost - URL 127.0.0.1 - IP address",
-  "main": "prg1.js",
+  "main": "prg6.js",
   "scripts": {
     "start": "node prg6.js",
     "dev": "nodemon prg6.js"
