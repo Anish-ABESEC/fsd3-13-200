@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aura Phone Pro Ultra — Beyond Next-Gen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            aura: {
+              cyan: '#00f2fe',
+              blue: '#4facfe',
+              purple: '#9d4edd',
+              violet: '#7928ca',
+              dark: '#07090e',
+              card: '#0f1420',
+              border: '#1e293b'
+            }
+          },
+          animation: {
+            'glow-pulse': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '50%': { transform: 'translateY(-14px) rotate(0.8deg)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #06080d;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .neon-glow-cyan {
+      box-shadow: 0 0 50px -10px rgba(0, 242, 254, 0.35);
+    }
+    .neon-text-gradient {
+      background: linear-gradient(135deg, #ffffff 10%, #cbd5e1 45%, #60a5fa 70%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .glass-nav {
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: rgba(8, 12, 20, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card {
+      background: linear-gradient(135deg, rgba(20, 28, 45, 0.65) 0%, rgba(11, 16, 26, 0.85) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .phone-perspective {
+      perspective: 1200px;
+    }
+    .phone-3d-model {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.2, 0, 0.2, 1);
+    }
+    /* Hide scrollbars */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Slider Range styling */
+    input[type=range] {
+      accent-color: #00f2fe;
+    }
+  </style>
+</head>
+<body class="selection:bg-aura-cyan selection:text-black">
+
+  <!-- Sticky Top Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-aura-cyan via-blue-500 to-aura-purple flex items-center justify-center p-[1px] shadow-lg shadow-cyan-500/20">
+          <div class="w-full h-full bg-[#080d17] rounded-[11px] flex items-center justify-center">
+            <svg class="w-5 h-5 text-aura-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+              <path d="M2 12h20"/>
+            </svg>
+          </div>
+        </div>
+        <span class="text-xl font-black tracking-wider text-white">AURA <span class="text-transparent bg-clip-text bg-gradient-to-r from-aura-cyan to-blue-400 font-medium text-sm ml-1 px-1.5 py-0.5 rounded bg-blue-500/10 border border-blue-500/20">PRO ULTRA</span></span>
+      </div>
+
+      <!-- Nav Links -->
+      <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+        <a href="#overview" class="hover:text-aura-cyan transition-colors">Overview</a>
+        <a href="#colors" class="hover:text-aura-cyan transition-colors">Finishes</a>
+        <a href="#camera" class="hover:text-aura-cyan transition-colors">200MP Camera</a>
+        <a href="#performance" class="hover:text-aura-cyan transition-colors">Neural Silicon</a>
+        <a href="#specs" class="hover:text-aura-cyan transition-colors">Tech Specs</a>
+        <a href="#reviews" class="hover:text-aura-cyan transition-colors">Reviews</a>
+      </div>
+
+      <!-- Action Button -->
+      <div class="flex items-center space-x-4">
+        <span class="hidden sm:inline text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
+          Ships in 48h
+        </span>
+        <a href="#pricing" class="relative group px-5 py-2.5 rounded-full font-semibold text-sm text-black bg-gradient-to-r from-aura-cyan to-blue-400 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:scale-[1.02] active:scale-[0.98] transition-all">
+          Pre-Order Now
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="overview" class="relative pt-32 pb-24 md:pt-40 md:pb-36 overflow-hidden">
+    <!-- Ambient Glow Backgrounds -->
+    <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[700px] h-[550px] bg-gradient-to-tr from-cyan-500/20 to-purple-600/20 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute top-1/3 -left-48 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full border border-aura-cyan/30 bg-aura-cyan/5 text-aura-cyan text-xs font-semibold tracking-wide uppercase mb-6 backdrop-blur-md">
+          <span class="w-2 h-2 rounded-full bg-aura-cyan animate-ping"></span>
+          <span>Introducing Aura OS 5 & Quantum Gen-3</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight neon-text-gradient leading-[1.08] mb-6">
+          Architected Beyond Reality.
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-400 font-normal leading-relaxed max-w-2xl mx-auto">
+          Grade-5 titanium frame, revolutionary 200MP Quad-Spectra sensor, and on-device 40-core Neural Intelligence that redefines mobile computing.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="#pricing" class="w-full sm:w-auto px-8 py-4 rounded-full font-bold text-base text-black bg-gradient-to-r from-aura-cyan via-sky-300 to-blue-400 shadow-xl shadow-cyan-500/30 hover:shadow-cyan-400/50 hover:scale-[1.03] transition-all flex items-center justify-center space-x-2">
+            <span>Pre-order from $999</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </a>
+          <button onclick="document.getElementById('colors').scrollIntoView({behavior: 'smooth'})" class="w-full sm:w-auto px-7 py-4 rounded-full font-semibold text-base text-slate-300 bg-slate-900/80 border border-slate-700/60 hover:bg-slate-800/80 hover:text-white transition-all flex items-center justify-center space-x-2">
+            <span>Customize Color</span>
+            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="phone-perspective relative max-w-4xl mx-auto flex justify-center items-center py-6">
+        <!-- Interactive 3D Phone Box -->
+        <div id="interactivePhone" class="phone-3d-model relative w-[290px] h-[590px] sm:w-[330px] sm:h-[670px] rounded-[52px] p-3 shadow-2xl transition-all duration-300 cursor-grab active:cursor-grabbing border-4 border-slate-700/60" style="background: #111726;">
+          
+          <!-- Outer Phone Rim / Antenna band / Buttons -->
+          <div class="absolute -left-[6px] top-28 w-[3px] h-12 bg-slate-600 rounded-l"></div>
+          <div class="absolute -left-[6px] top-44 w-[3px] h-16 bg-slate-600 rounded-l"></div>
+          <div class="absolute -right-[6px] top-36 w-[3px] h-20 bg-slate-600 rounded-r"></div>
+
+          <!-- Glass Screen Container -->
+          <div class="relative w-full h-full rounded-[44px] overflow-hidden bg-black flex flex-col justify-between p-5 border border-white/10 shadow-inner">
+            <!-- Dynamic Island / Pill Camera cutout -->
+            <div class="absolute top-3.5 left-1/2 -translate-x-1/2 w-28 h-6 bg-black rounded-full z-30 flex items-center justify-between px-3 border border-white/10 shadow-sm">
+              <div class="flex items-center space-x-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="text-[9px] font-mono text-slate-300">5G+</span>
+              </div>
+              <div class="w-3 h-3 rounded-full bg-neutral-900 border border-neutral-700 flex items-center justify-center">
+                <div class="w-1.5 h-1.5 rounded-full bg-blue-900"></div>
+              </div>
+            </div>
+
+            <!-- Phone Screen Wallpaper / OS Visualizer -->
+            <div id="phoneScreenBg" class="absolute inset-0 bg-gradient-to-b from-[#0f172a] via-[#090d16] to-[#020617] transition-all duration-500">
+              <!-- Animated Glowing Orb inside screen -->
+              <div class="absolute -top-16 -right-16 w-60 h-60 rounded-full bg-aura-cyan/20 blur-3xl"></div>
+              <div class="absolute -bottom-16 -left-16 w-60 h-60 rounded-full bg-aura-purple/20 blur-3xl"></div>
+            </div>
+
+            <!-- Screen Content Top Header (Status Bar) -->
+            <div class="relative z-20 flex justify-between items-center text-xs font-semibold text-slate-300 px-1 pt-0.5">
+              <span id="liveClock">9:41</span>
+              <div class="flex items-center space-x-1.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zm6-4a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zm6-3a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z"/></svg>
+                <div class="w-5 h-2.5 border border-slate-300 rounded-sm p-[1px] flex items-center">
+                  <div class="w-full h-full bg-slate-200 rounded-[1px]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Screen Center Interactive Widget -->
+            <div class="relative z-20 text-center my-auto">
+              <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-tr from-aura-cyan to-indigo-600 p-[1.5px] shadow-lg shadow-cyan-500/30">
+                <div class="w-full h-full bg-[#0b101b] rounded-[14px] flex items-center justify-center">
+                  <svg class="w-8 h-8 text-aura-cyan" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                </div>
+              </div>
+              <span class="text-xs uppercase tracking-widest text-slate-400 font-bold">Neural Engine Pro</span>
+              <h3 id="screenPhoneTitle" class="text-2xl font-black text-white mt-1">AuraOS 5.2</h3>
+              <p class="text-xs text-slate-400 mt-2 px-6">Hover or drag anywhere on device to experience interactive 3D parallax.</p>
+              
+              <div class="mt-6 flex justify-center gap-2">
+                <button onclick="togglePhoneDemoAudio()" id="audioDemoBtn" class="px-3.5 py-1.5 bg-white/10 hover:bg-white/20 active:scale-95 backdrop-blur-md rounded-full text-[11px] font-semibold text-white flex items-center space-x-1.5 transition">
+                  <svg class="w-3 h-3 text-aura-cyan" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                  <span id="audioBtnText">Play Spatial Sound</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Screen Bottom Dock -->
+            <div class="relative z-20">
+              <div class="bg-white/10 backdrop-blur-xl border border-white/15 rounded-3xl p-3 flex justify-around items-center">
+                <div class="w-10 h-10 rounded-2xl bg-emerald-500/80 flex items-center justify-center shadow">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-blue-500/80 flex items-center justify-center shadow">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-purple-600/80 flex items-center justify-center shadow">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-sky-500/80 flex items-center justify-center shadow">
+                  <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+              </div>
+              <div class="w-32 h-1 bg-white/40 rounded-full mx-auto mt-3"></div>
+            </div>
+
+            <!-- Glass Reflection sheen -->
+            <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent pointer-events-none"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Spec Badges Strip -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8 max-w-5xl mx-auto">
+        <div class="glass-card rounded-2xl p-5 text-center transform hover:-translate-y-1 transition duration-300">
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-aura-cyan to-blue-400">200 MP</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">Quad-Spectra Sensor</div>
+          <div class="text-[11px] text-slate-500 mt-1">f/1.4 aperture • 8K 60fps HDR</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transform hover:-translate-y-1 transition duration-300">
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400">144 Hz</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">Quantum-OLED</div>
+          <div class="text-[11px] text-slate-500 mt-1">3,200 nits peak brightness</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transform hover:-translate-y-1 transition duration-300">
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400">3 nm</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">Ultra-Silicon V3</div>
+          <div class="text-[11px] text-slate-500 mt-1">45 TOPS Neural Intelligence</div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 text-center transform hover:-translate-y-1 transition duration-300">
+          <div class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">5,800 mAh</div>
+          <div class="text-xs uppercase tracking-wider text-slate-400 font-semibold mt-1">2-Day Endurance</div>
+          <div class="text-[11px] text-slate-500 mt-1">120W FlashCharge (0-100 in 19m)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Color Customizer Showcase -->
+  <section id="colors" class="py-24 border-t border-slate-800/80 bg-slate-950/60 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-xs uppercase font-bold tracking-widest text-aura-cyan mb-2">Space-Age Metallurgy</h2>
+        <p class="text-3xl sm:text-4xl font-extrabold text-white">Forged in 4 Precision Finishes</p>
+        <p class="text-slate-400 text-sm mt-3">Electropolished Grade-5 titanium chassis bonded with ceramic-shield anti-fingerprint back glass.</p>
+      </div>
+
+      <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+        <!-- Interactive Preview Card -->
+        <div class="relative w-full max-w-md flex flex-col items-center">
+          <div id="colorPhoneFrame" class="w-64 h-[440px] rounded-[48px] p-3 shadow-2xl transition-all duration-700 border-4 border-slate-600 flex flex-col items-center justify-between" style="background: #0b0f19;">
+            <!-- Camera Island -->
+            <div class="w-28 h-32 rounded-3xl bg-black/60 border border-white/10 p-2.5 grid grid-cols-2 gap-2 mt-4 shadow-xl">
+              <div class="rounded-full bg-neutral-900 border-2 border-slate-700 flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-blue-900/80"></div>
+              </div>
+              <div class="rounded-full bg-neutral-900 border-2 border-slate-700 flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-indigo-900/80"></div>
+              </div>
+              <div class="rounded-full bg-neutral-900 border-2 border-slate-700 flex items-center justify-center">
+                <div class="w-3 h-3 rounded-full bg-cyan-900/80"></div>
+              </div>
+              <div class="rounded-full bg-neutral-800 border border-slate-600 flex items-center justify-center">
+                <div class="w-2 h-2 rounded-full bg-amber-200"></div>
+              </div>
+            </div>
+            <!-- Aura Emblem -->
+            <div class="my-auto flex flex-col items-center opacity-80">
+              <svg class="w-10 h-10 text-white/40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <polygon points="12 2 2 22 22 22"/>
+              </svg>
+              <span class="text-[10px] tracking-[0.25em] text-white/50 font-bold mt-2">AURA ULTRA</span>
+            </div>
+            <!-- Bottom regulatory text -->
+            <div class="text-[8px] text-white/30 tracking-widest pb-3 font-mono">5G • TITANIUM EDITION</div>
+          </div>
+          <!-- Reflection pill under phone -->
+          <div id="colorShadowGlow" class="w-48 h-6 bg-cyan-500/20 blur-xl rounded-full mt-4 transition-all duration-700"></div>
+        </div>
+
+        <!-- Color Selectors & Details -->
+        <div class="w-full max-w-lg space-y-6">
+          <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-800">
+            <span class="text-xs uppercase font-bold text-slate-400 tracking-wider">Active Selection</span>
+            <h3 id="colorNameDisplay" class="text-2xl font-black text-white mt-1">Phantom Black</h3>
+            <p id="colorDescDisplay" class="text-slate-400 text-sm mt-2 leading-relaxed">
+              Deep, ultra-dense obsidian coating with a micro-etched matte finish that completely resists smudges and glare.
+            </p>
+
+            <div class="mt-8">
+              <label class="text-xs font-semibold text-slate-300 uppercase tracking-wider block mb-3">Choose Your Aesthetic</label>
+              <div class="grid grid-cols-4 gap-3">
+                <!-- Color 1: Phantom Black -->
+                <button onclick="selectColor('black')" class="color-btn group relative p-3 rounded-2xl border-2 border-aura-cyan bg-slate-900 flex flex-col items-center transition" data-color="black">
+                  <span class="w-8 h-8 rounded-full bg-[#111622] border-2 border-slate-500 shadow-md"></span>
+                  <span class="text-[11px] font-semibold text-slate-200 mt-2">Phantom</span>
+                </button>
+                <!-- Color 2: Titanium Gray -->
+                <button onclick="selectColor('gray')" class="color-btn group relative p-3 rounded-2xl border-2 border-slate-700 bg-slate-900 flex flex-col items-center transition hover:border-slate-500" data-color="gray">
+                  <span class="w-8 h-8 rounded-full bg-[#475569] border-2 border-slate-300 shadow-md"></span>
+                  <span class="text-[11px] font-semibold text-slate-200 mt-2">Titanium</span>
+                </button>
+                <!-- Color 3: Aurora Blue -->
+                <button onclick="selectColor('blue')" class="color-btn group relative p-3 rounded-2xl border-2 border-slate-700 bg-slate-900 flex flex-col items-center transition hover:border-slate-500" data-color="blue">
+                  <span class="w-8 h-8 rounded-full bg-[#0284c7] border-2 border-cyan-300 shadow-md"></span>
+                  <span class="text-[11px] font-semibold text-slate-200 mt-2">Aurora</span>
+                </button>
+                <!-- Color 4: Starlight Gold -->
+                <button onclick="selectColor('gold')" class="color-btn group relative p-3 rounded-2xl border-2 border-slate-700 bg-slate-900 flex flex-col items-center transition hover:border-slate-500" data-color="gold">
+                  <span class="w-8 h-8 rounded-full bg-[#d97706] border-2 border-amber-200 shadow-md"></span>
+                  <span class="text-[11px] font-semibold text-slate-200 mt-2">Starlight</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Material Spec Badges -->
+            <div class="mt-6 pt-6 border-t border-slate-800/80 flex items-center justify-between text-xs text-slate-400">
+              <span class="flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span>Grade 5 Titanium</span>
+              </span>
+              <span class="flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span>Ceramic Shield 2.0</span>
+              </span>
+              <span class="flex items-center space-x-1.5">
+                <svg class="w-4 h-4 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                <span>IP68 (6m, 30min)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Camera System & Night Mode Slider Section -->
+  <section id="camera" class="py-24 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+        <div>
+          <span class="text-xs uppercase font-bold tracking-widest text-aura-cyan">Quad-Spectra Optic Array</span>
+          <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Darkness, Illuminated.</h2>
+          <p class="text-slate-400 text-base max-w-xl mt-3">
+            Drag the interactive slider below to inspect our Night-Vision AI Engine vs standard competitor low-light capture.
+          </p>
+        </div>
+        <div class="mt-4 md:mt-0 flex items-center space-x-2 bg-slate-900 border border-slate-800 rounded-full p-1.5 px-4 text-xs font-semibold text-slate-300">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Dual ISO 102,400 Neural Reconstruction</span>
+        </div>
+      </div>
+
+      <!-- Before / After Interactive Slider Component -->
+      <div class="relative w-full max-w-5xl mx-auto h-[380px] sm:h-[520px] rounded-3xl overflow-hidden select-none border border-slate-700/80 shadow-2xl glass-card">
+        <!-- AFTER: Aura Night Vision (Full background) -->
+        <div class="absolute inset-0 w-full h-full bg-slate-900 flex items-center justify-center overflow-hidden">
+          <div class="relative w-full h-full">
+            <!-- Photorealistic Night Cityscape Mockup (Aura Night Vision AI) -->
+            <div class="w-full h-full bg-gradient-to-t from-slate-950 via-[#132238] to-[#070b14] flex flex-col justify-between p-8 sm:p-12 relative overflow-hidden">
+              <!-- Simulated starry neon cityscape elements -->
+              <div class="absolute top-10 right-20 w-32 h-32 rounded-full bg-cyan-400/20 blur-2xl"></div>
+              <div class="absolute top-32 left-1/3 w-72 h-72 rounded-full bg-purple-500/20 blur-3xl"></div>
+              
+              <!-- Neon skyline representation -->
+              <div class="absolute bottom-0 inset-x-0 h-64 flex items-end justify-center space-x-2 opacity-90">
+                <div class="w-12 h-44 bg-gradient-to-t from-cyan-600/60 to-cyan-400/20 rounded-t border-t border-cyan-300"></div>
+                <div class="w-16 h-56 bg-gradient-to-t from-blue-700/70 to-blue-300/30 rounded-t border-t border-blue-300"></div>
+                <div class="w-20 h-40 bg-gradient-to-t from-purple-800/60 to-purple-400/20 rounded-t border-t border-purple-300"></div>
+                <div class="w-14 h-60 bg-gradient-to-t from-indigo-700/70 to-cyan-300/40 rounded-t border-t border-cyan-200"></div>
+                <div class="w-24 h-48 bg-gradient-to-t from-sky-800/60 to-sky-300/20 rounded-t border-t border-sky-300"></div>
+              </div>
+
+              <!-- Overlay Badge -->
+              <div class="relative z-10 self-end bg-black/60 backdrop-blur-md border border-cyan-400/40 text-cyan-300 px-4 py-2 rounded-xl text-xs font-bold tracking-wider flex items-center space-x-2">
+                <svg class="w-4 h-4 text-cyan-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"/></svg>
+                <span>AURA 200MP SPECTRA (HDR ON)</span>
+              </div>
+
+              <div class="relative z-10 self-end text-right">
+                <p class="text-sm font-semibold text-white">Full Optical Dynamic Range</p>
+                <p class="text-xs text-slate-300">ISO 102,400 • Shutter 1/60s • Zero Noise</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BEFORE: Standard Smartphone Capture (Clipped Left side) -->
+        <div id="beforeImageWrapper" class="absolute inset-y-0 left-0 overflow-hidden" style="width: 50%;">
+          <div class="w-[1000px] sm:w-[1280px] h-full bg-[#050608] flex flex-col justify-between p-8 sm:p-12 relative overflow-hidden filter brightness-[0.35] contrast-75">
+            <!-- Simulated dim noisy elements -->
+            <div class="absolute bottom-0 left-0 right-0 h-64 flex items-end space-x-2 opacity-30">
+              <div class="w-12 h-44 bg-slate-800 rounded-t"></div>
+              <div class="w-16 h-56 bg-slate-900 rounded-t"></div>
+              <div class="w-20 h-40 bg-slate-800 rounded-t"></div>
+              <div class="w-14 h-60 bg-slate-900 rounded-t"></div>
+              <div class="w-24 h-48 bg-slate-800 rounded-t"></div>
+            </div>
+
+            <!-- Overlay Badge -->
+            <div class="relative z-10 self-start bg-black/80 backdrop-blur-md border border-slate-700 text-slate-400 px-4 py-2 rounded-xl text-xs font-bold tracking-wider">
+              STANDARD LOW-LIGHT CAMERA
+            </div>
+
+            <div class="relative z-10 self-start">
+              <p class="text-sm font-semibold text-slate-400">Underexposed & Grain Noise</p>
+              <p class="text-xs text-slate-600">Heavy motion blur & clipped shadows</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Draggable Handle Divider -->
+        <div id="sliderHandle" class="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize z-30 shadow-[0_0_15px_rgba(255,255,255,0.8)]" style="left: 50%;">
+          <div class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-white text-black shadow-xl flex items-center justify-center font-bold text-xs">
+            <svg class="w-5 h-5 text-neutral-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M8 9l4-4 4 4m0 6l-4 4-4-4"/></svg>
+          </div>
+        </div>
+
+        <!-- Range Input (invisible on top for easy touch/mouse scrubbing) -->
+        <input type="range" id="comparisonRange" min="0" max="100" value="50" class="absolute inset-0 opacity-0 cursor-ew-resize z-40 w-full h-full" oninput="updateCompareSlider(this.value)">
+      </div>
+
+      <!-- Camera Lens Array Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8 max-w-5xl mx-auto">
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 text-aura-cyan mb-3">
+            <span class="text-lg font-black font-mono">01</span>
+            <h4 class="font-bold text-white text-base">200MP Wide Main</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            1/1.12" ultra-large sensor with 16-in-1 Super Pixel binning, 8P aspherical lens, and Gimbal-Level Sensor-Shift OIS 3.0.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 text-blue-400 mb-3">
+            <span class="text-lg font-black font-mono">02</span>
+            <h4 class="font-bold text-white text-base">10x Periscope Optical</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Folded-tetraprism optics delivering 10x true lossless optical zoom and up to 120x AI Super-Resolution Moon Shot.
+          </p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 text-purple-400 mb-3">
+            <span class="text-lg font-black font-mono">03</span>
+            <h4 class="font-bold text-white text-base">50MP 122° Ultra-Wide</h4>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Free-form distortion correction lens doubling as an extreme 2.5cm macro camera with laser phase detection autofocus.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabbed Innovation Showcase (Performance, Display, Battery, OS) -->
+  <section id="performance" class="py-24 bg-slate-950/70 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs uppercase font-bold tracking-widest text-aura-cyan">Pinnacle Engineering</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-2">Every Dimension Perfected</h2>
+        <p class="text-slate-400 text-sm mt-3">Select a core pillar to discover how the Aura Phone Pro Ultra redefines industry benchmarks.</p>
+        
+        <!-- Tab Buttons -->
+        <div class="flex flex-wrap justify-center gap-2 mt-8 p-1.5 bg-slate-900/90 border border-slate-800 rounded-2xl max-w-xl mx-auto">
+          <button onclick="switchTab('chip')" id="tabBtn-chip" class="feature-tab-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-gradient-to-r from-aura-cyan to-blue-500 text-black shadow-md">
+            Silicon & AI
+          </button>
+          <button onclick="switchTab('display')" id="tabBtn-display" class="feature-tab-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+            Quantum Display
+          </button>
+          <button onclick="switchTab('battery')" id="tabBtn-battery" class="feature-tab-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+            120W Supercharge
+          </button>
+          <button onclick="switchTab('audio')" id="tabBtn-audio" class="feature-tab-btn flex-1 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-400 hover:text-white">
+            Spatial Acoustic
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Contents Container -->
+      <div class="max-w-5xl mx-auto glass-card rounded-3xl p-6 sm:p-12 border border-slate-800 relative">
+        
+        <!-- Content 1: Chip & AI -->
+        <div id="tabContent-chip" class="tab-pane block transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="px-3 py-1 rounded-md text-xs font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">3nm Generation-3 Architecture</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Nova Core Ultra 4.2GHz</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Fabricated on an ultra-advanced 3nm node with 22 billion transistors. Our revolutionary unified memory architecture executes local 7B-parameter AI large language models with zero internet latency.
+              </p>
+              
+              <!-- Benchmarks -->
+              <div class="space-y-3 pt-3">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1">
+                    <span>CPU Performance vs Predecessor</span>
+                    <span class="text-aura-cyan">+42%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-aura-cyan to-blue-500 rounded-full" style="width: 86%;"></div>
+                  </div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold text-slate-300 mb-1">
+                    <span>Ray Tracing Frame Stability (120 FPS)</span>
+                    <span class="text-purple-400">+65%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-slate-800 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-blue-500 to-purple-500 rounded-full" style="width: 94%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-700/60 flex flex-col items-center justify-center text-center">
+              <div class="w-24 h-24 rounded-2xl bg-gradient-to-tr from-cyan-400 to-purple-600 p-[2px] mb-4 shadow-xl shadow-cyan-500/20">
+                <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+                  <span class="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-300 to-purple-400 font-mono">3nm</span>
+                </div>
+              </div>
+              <div class="text-base font-bold text-white">45 TOPS Neural Engine</div>
+              <p class="text-xs text-slate-400 mt-1">Real-time live video translation, generative object eraser, and on-board telemetry.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content 2: Display -->
+        <div id="tabContent-display" class="tab-pane hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="px-3 py-1 rounded-md text-xs font-semibold bg-blue-500/10 text-blue-300 border border-blue-500/20">LTPO 4.0 ProMotion</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">6.82" Quantum-OLED 1-144Hz</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Adaptive variable refresh rate dynamically ramps from 1Hz for idle always-on efficiency up to 144Hz for competitive mobile eSports. Up to 3,200 nits outdoor peak brightness means crystal clarity under blistering sunlight.
+              </p>
+              <div class="grid grid-cols-3 gap-3 pt-2">
+                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-center">
+                  <div class="text-lg font-bold text-white">3,200 nits</div>
+                  <div class="text-[10px] text-slate-400">Peak HDR Sun</div>
+                </div>
+                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-center">
+                  <div class="text-lg font-bold text-white">2,160 Hz</div>
+                  <div class="text-[10px] text-slate-400">PWM Eye Safe</div>
+                </div>
+                <div class="p-3 bg-slate-900 rounded-xl border border-slate-800 text-center">
+                  <div class="text-lg font-bold text-white">100%</div>
+                  <div class="text-[10px] text-slate-400">DCI-P3 Wide</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-700/60 flex flex-col items-center justify-center text-center">
+              <div class="w-full h-36 rounded-xl bg-gradient-to-r from-cyan-900/40 via-blue-900/40 to-indigo-900/40 border border-cyan-400/30 flex items-center justify-center relative overflow-hidden">
+                <span class="text-sm font-semibold text-cyan-300 animate-pulse">1.1mm Ultra-Slim Symmetrical Bezels</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-4">Dolby Vision & HDR10+ certified with customized nano-anti-reflective glass.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content 3: Battery -->
+        <div id="tabContent-battery" class="tab-pane hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="px-3 py-1 rounded-md text-xs font-semibold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">Silicon-Carbon Anode</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">5,800 mAh Dual-Cell Cell Pack</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Harnessing next-gen high-density silicon-carbon chemistry to deliver 48 hours of genuine heavy usage without bulking up thickness. Backed by 1,600 health cycles to ensure longevity.
+              </p>
+              <div class="space-y-2 pt-2 text-xs">
+                <div class="flex items-center space-x-2 text-slate-300">
+                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span><strong>120W FlashWired:</strong> 0 to 100% in exactly 19 minutes.</span>
+                </div>
+                <div class="flex items-center space-x-2 text-slate-300">
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  <span><strong>50W Magnetic Qi2:</strong> Seamless snap-on high speed wireless.</span>
+                </div>
+                <div class="flex items-center space-x-2 text-slate-300">
+                  <span class="w-2 h-2 rounded-full bg-purple-400"></span>
+                  <span><strong>15W Reverse Charging:</strong> Power your earbuds and smartwatch on the go.</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-700/60 flex flex-col items-center justify-center text-center">
+              <div class="text-4xl font-black text-emerald-400 font-mono">19 MIN</div>
+              <div class="text-xs uppercase font-bold text-slate-300 tracking-wider mt-1">Full Charge Time</div>
+              <p class="text-xs text-slate-500 mt-2">Active liquid vapor chamber cooling keeps thermals under 37°C during maximum draw.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Content 4: Audio -->
+        <div id="tabContent-audio" class="tab-pane hidden transition-opacity duration-300">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="px-3 py-1 rounded-md text-xs font-semibold bg-purple-500/10 text-purple-300 border border-purple-500/20">Acoustic Mastery</span>
+              <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Symmetrical Quad-Driver Spatial Sound</h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Tuned in partnership with master acoustic engineers. Independent dual woofer and tweeter cavities provide studio-grade bass resonance down to 55Hz and 360-degree head-tracking spatial audio.
+              </p>
+              <div class="flex gap-4 pt-2">
+                <button onclick="playAcousticSample()" class="px-5 py-2.5 rounded-full bg-purple-600 hover:bg-purple-500 active:scale-95 text-white font-semibold text-xs flex items-center space-x-2 shadow-lg shadow-purple-600/30 transition">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd"/></svg>
+                  <span>Test Synth Harmonizer</span>
+                </button>
+                <div class="flex items-center text-xs text-slate-400">
+                  <span>Lossless 24-bit/192kHz DAC</span>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-5 bg-slate-900/90 rounded-2xl p-6 border border-slate-700/60 flex flex-col items-center justify-center text-center">
+              <div class="flex items-end space-x-1.5 h-16 mb-4">
+                <div class="w-2 bg-purple-400 rounded-t h-8 animate-pulse"></div>
+                <div class="w-2 bg-purple-500 rounded-t h-14 animate-pulse" style="animation-delay: 150ms"></div>
+                <div class="w-2 bg-cyan-400 rounded-t h-11 animate-pulse" style="animation-delay: 300ms"></div>
+                <div class="w-2 bg-blue-500 rounded-t h-16 animate-pulse" style="animation-delay: 450ms"></div>
+                <div class="w-2 bg-purple-400 rounded-t h-10 animate-pulse" style="animation-delay: 200ms"></div>
+              </div>
+              <div class="text-base font-bold text-white">Spatial Dolby Atmos®</div>
+              <p class="text-xs text-slate-400 mt-1">3 studio-grade microphones with beamforming background noise suppression.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Detailed Tech Specs Grid Section -->
+  <section id="specs" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-aura-cyan">Full Blueprint</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Technical Specifications</h2>
+        <p class="text-slate-400 text-sm mt-3">Exceeding every standard with meticulously calibrated components.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <!-- Processor & RAM -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-aura-cyan">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+            <h3 class="text-lg font-bold text-white">Processor & Memory</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Silicon:</span> <strong class="text-white">Nova Core Ultra (3nm)</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>CPU:</span> <span>1x 4.2GHz + 5x 3.4GHz + 2x 2.2GHz</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>GPU:</span> <span>Immortalis-G925 16-Core</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>RAM:</span> <strong class="text-white">16GB / 24GB LPDDR5X</strong></li>
+            <li class="flex justify-between py-1"><span>Storage:</span> <span>256GB / 512GB / 1TB UFS 4.1</span></li>
+          </ul>
+        </div>
+
+        <!-- Display -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-blue-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <h3 class="text-lg font-bold text-white">Quantum Display</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Size:</span> <strong class="text-white">6.82-inch Curved AMOLED</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Resolution:</span> <span>3168 x 1440 (QHD+, 510 ppi)</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Refresh:</span> <span>LTPO 1Hz - 144Hz Dynamic</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Peak Brightness:</span> <strong class="text-white">3,200 Nits Outdoor</strong></li>
+            <li class="flex justify-between py-1"><span>Protection:</span> <span>Ceramic Shield Glass Gen 2</span></li>
+          </ul>
+        </div>
+
+        <!-- Camera Array -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-indigo-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <h3 class="text-lg font-bold text-white">Optics & Video</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Main:</span> <strong class="text-white">200MP f/1.4 OIS Sensor-Shift</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Telephoto:</span> <span>50MP 10x Optical Periscope</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Ultra-Wide:</span> <span>50MP 122° FOV Macro (2.5cm)</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Front Camera:</span> <span>40MP Autofocus 4K60</span></li>
+            <li class="flex justify-between py-1"><span>Video Capture:</span> <span>8K at 60fps / 4K at 120fps HDR</span></li>
+          </ul>
+        </div>
+
+        <!-- Power & Battery -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-emerald-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <h3 class="text-lg font-bold text-white">Battery & Power</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Capacity:</span> <strong class="text-white">5,800 mAh Silicon-Carbon</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Wired Charging:</span> <span>120W TurboCharge included</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Wireless:</span> <span>50W Magnetic Qi2 Fast Charge</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Reverse Power:</span> <span>15W Reverse Wireless</span></li>
+            <li class="flex justify-between py-1"><span>Charge Cycle:</span> <span>85% health after 1,600 cycles</span></li>
+          </ul>
+        </div>
+
+        <!-- Connectivity & Build -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-sky-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/></svg>
+            <h3 class="text-lg font-bold text-white">Connectivity & Body</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Cellular:</span> <strong class="text-white">5G Sub-6 & mmWave + Satellite SOS</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Wi-Fi / BT:</span> <span>Wi-Fi 7 (802.11be) • BT 5.4 LE</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Chassis:</span> <span>Grade 5 Titanium Armor</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Dimensions:</span> <span>162.8 x 76.5 x 8.1 mm</span></li>
+            <li class="flex justify-between py-1"><span>Weight:</span> <span>218 grams</span></li>
+          </ul>
+        </div>
+
+        <!-- Security & OS -->
+        <div class="glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex items-center space-x-3 mb-4 text-purple-400">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            <h3 class="text-lg font-bold text-white">Security & Software</h3>
+          </div>
+          <ul class="text-xs space-y-2 text-slate-300">
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>OS:</span> <strong class="text-white">AuraOS 5.2 (Pure, Zero Bloat)</strong></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Updates:</span> <span>7 Years OS & Security Patches</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Biometrics:</span> <span>3D Sonic Ultrasonic + IR Face Unlock</span></li>
+            <li class="flex justify-between py-1 border-b border-slate-800"><span>Enclave:</span> <span>Dedicated Titan Vault hardware key</span></li>
+            <li class="flex justify-between py-1"><span>Waterproof:</span> <span>IP68 Submersible up to 6 meters</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tech Reviews & Awards Section -->
+  <section id="reviews" class="py-24 bg-slate-950/80 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase font-bold tracking-widest text-aura-cyan">Industry Acclaim</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-1">Praised by the Global Tech Elite</h2>
+        <div class="flex items-center justify-center space-x-1 text-amber-400 mt-3">
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+          <span class="text-xs font-bold text-white ml-2">4.9 / 5.0 (4,200+ Verified Pre-Orders)</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <!-- Review 1 -->
+        <div class="glass-card p-6 rounded-3xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-aura-cyan mb-2">WIRED REVIEW • 10/10</div>
+            <p class="text-sm text-slate-300 italic leading-relaxed">
+              "The 200MP Quad-Spectra sensor isn't just a megapixel gimmick—it genuinely catches details in near-pitch darkness that human eyes can't register. Aura Phone has completely disrupted flagship mobile cameras."
+            </p>
+          </div>
+          <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-slate-800">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-cyan-400 to-blue-500 flex items-center justify-center font-bold text-black text-xs">
+              MR
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Marcus Vance</div>
+              <div class="text-[11px] text-slate-400">Chief Hardware Editor, TechMatrix</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-card p-6 rounded-3xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-purple-400 mb-2">ENGADGET • EDITOR'S CHOICE</div>
+            <p class="text-sm text-slate-300 italic leading-relaxed">
+              "19 minutes for a full 5,800mAh tank changes how you view battery anxiety entirely. Combined with symmetrical 1.1mm bezels, it is the most gorgeous handheld device on the market."
+            </p>
+          </div>
+          <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-slate-800">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-purple-400 to-pink-500 flex items-center justify-center font-bold text-black text-xs">
+              SL
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Sarah Lin</div>
+              <div class="text-[11px] text-slate-400">Senior Mobile Analyst</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-card p-6 rounded-3xl border border-slate-800 flex flex-col justify-between">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">THE VERGE • BEST SMARTPHONE 2026</div>
+            <p class="text-sm text-slate-300 italic leading-relaxed">
+              "Pure software brilliance with 7 years of promised updates, zero preinstalled bloatware, and an on-device AI assistant that actually respects your privacy. An undisputed masterclass."
+            </p>
+          </div>
+          <div class="mt-6 flex items-center space-x-3 pt-4 border-t border-slate-800">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-500 flex items-center justify-center font-bold text-black text-xs">
+              DK
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">David Koepp</div>
+              <div class="text-[11px] text-slate-400">Hardware Lead Reviewer</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing & Interactive Pre-Order Configurator -->
+  <section id="pricing" class="py-24 relative overflow-hidden">
+    <!-- Accent backdrop glow -->
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-gradient-to-t from-cyan-600/15 via-blue-600/10 to-transparent blur-[120px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs uppercase font-bold tracking-widest text-aura-cyan">Reserve Yours Today</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white mt-1">Configure Aura Phone Pro Ultra</h2>
+        <p class="text-slate-400 text-sm mt-3">Free worldwide insured expedited shipping. 30-day money-back trial guarantee.</p>
+      </div>
+
+      <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 sm:p-12 border border-slate-700 shadow-2xl relative">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          
+          <!-- Configuration Options -->
+          <div class="space-y-6">
+            <!-- 1. Storage Choice -->
+            <div>
+              <label class="block text-xs uppercase font-bold text-slate-300 tracking-wider mb-3">1. Select Capacity</label>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectStorage(256, 999)" id="storageBtn-256" class="storage-btn p-3 rounded-2xl border-2 border-aura-cyan bg-slate-900/90 text-center transition">
+                  <div class="text-sm font-bold text-white">256 GB</div>
+                  <div class="text-[11px] text-slate-400">16GB RAM</div>
+                </button>
+                <button onclick="selectStorage(512, 1149)" id="storageBtn-512" class="storage-btn p-3 rounded-2xl border-2 border-slate-800 bg-slate-900/90 text-center transition hover:border-slate-600">
+                  <div class="text-sm font-bold text-white">512 GB</div>
+                  <div class="text-[11px] text-slate-400">16GB RAM</div>
+                </button>
+                <button onclick="selectStorage(1024, 1399)" id="storageBtn-1024" class="storage-btn p-3 rounded-2xl border-2 border-slate-800 bg-slate-900/90 text-center transition hover:border-slate-600">
+                  <div class="text-sm font-bold text-white">1 TB</div>
+                  <div class="text-[11px] text-slate-400">24GB RAM</div>
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Color indicator review -->
+            <div>
+              <label class="block text-xs uppercase font-bold text-slate-300 tracking-wider mb-2">2. Selected Finish</label>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800">
+                <div class="flex items-center space-x-3">
+                  <span id="summaryColorDot" class="w-5 h-5 rounded-full bg-slate-950 border border-slate-500"></span>
+                  <span id="summaryColorName" class="text-xs font-semibold text-white">Phantom Black</span>
+                </div>
+                <button onclick="document.getElementById('colors').scrollIntoView({behavior: 'smooth'})" class="text-xs text-aura-cyan hover:underline">Change</button>
+              </div>
+            </div>
+
+            <!-- 3. Add-on Protection Bundle -->
+            <div>
+              <label class="block text-xs uppercase font-bold text-slate-300 tracking-wider mb-2">3. AuraCare+ Accidental Protection</label>
+              <label class="flex items-center justify-between p-3 rounded-xl bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                <div class="flex items-center space-x-3">
+                  <input type="checkbox" id="auracareCheckbox" onchange="toggleCarePlan()" class="w-4 h-4 rounded text-aura-cyan focus:ring-0 bg-slate-800 border-slate-600">
+                  <div>
+                    <div class="text-xs font-semibold text-white">2 Years Unlimited Screen Replacements</div>
+                    <div class="text-[10px] text-slate-400">Includes 24/7 VIP concierge & liquid protection</div>
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-white">+$129</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Checkout Box & Financing Calculator -->
+          <div class="bg-slate-900/90 rounded-2xl p-6 sm:p-8 border border-slate-800 flex flex-col justify-between h-full">
+            <div>
+              <div class="flex items-center justify-between text-xs text-slate-400 pb-3 border-b border-slate-800">
+                <span>Model: Aura Pro Ultra</span>
+                <span class="text-emerald-400 font-semibold">In Stock • Priority Wave 1</span>
+              </div>
+
+              <!-- Price Tag -->
+              <div class="my-6">
+                <div class="flex items-baseline space-x-2">
+                  <span id="totalPriceDisplay" class="text-4xl sm:text-5xl font-black text-white">$999</span>
+                  <span class="text-xs text-slate-400">USD net</span>
+                </div>
+                <!-- Financing Calculation -->
+                <div class="mt-2 text-xs text-slate-300 flex items-center space-x-1">
+                  <span>or</span>
+                  <strong id="monthlyFinanceDisplay" class="text-aura-cyan font-bold">$41.62/mo.</strong>
+                  <span>for 24 mo. at 0% APR</span>
+                </div>
+              </div>
+
+              <!-- Perks Checklist -->
+              <ul class="space-y-2 text-xs text-slate-300 my-6">
+                <li class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>120W FlashCharger & Braided Cable Included</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>Trade-in bonus: Up to $600 off with your old phone</span>
+                </li>
+                <li class="flex items-center space-x-2">
+                  <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>30-Day risk-free return trial window</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Pre-order trigger -->
+            <button onclick="handlePreorderClick()" class="w-full py-4 rounded-xl font-bold text-sm text-black bg-gradient-to-r from-aura-cyan via-sky-300 to-blue-400 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-400/40 hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center space-x-2">
+              <span>Complete Pre-Order</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+            </button>
+            <div id="preorderFeedback" class="hidden mt-3 text-center text-xs font-semibold text-emerald-400">
+              Reservation confirmed! Check your inbox for confirmation #AUR-8924.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800 bg-[#04060a] pt-16 pb-12 text-slate-400 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+        <!-- Brand column -->
+        <div class="md:col-span-1 space-y-3">
+          <div class="flex items-center space-x-2 text-white font-extrabold text-base tracking-wider">
+            <span>AURA SMARTPHONE LABS</span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed">
+            Pioneering boundary-pushing mobile hardware, local neural compute, and industrial design excellence.
+          </p>
+          <div class="pt-2 text-slate-500 text-[11px]">
+            Designed in California. Manufactured with 100% recycled rare earth elements.
+          </div>
+        </div>
+
+        <!-- Links 1 -->
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Aura Ecosystem</h4>
+          <ul class="space-y-2">
+            <li><a href="#overview" class="hover:text-aura-cyan transition">Aura Phone Pro Ultra</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">Aura Watch S4 (Titanium)</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">Aura Pods Spatial Gen 2</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">120W GaN Travel Charger</a></li>
+          </ul>
+        </div>
+
+        <!-- Links 2 -->
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">Support & Legal</h4>
+          <ul class="space-y-2">
+            <li><a href="#" class="hover:text-aura-cyan transition">Trade-in Estimator</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">Warranty & Care Plans</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">AuraOS Release Notes</a></li>
+            <li><a href="#" class="hover:text-aura-cyan transition">Privacy Policy & Telemetry</a></li>
+          </ul>
+        </div>
+
+        <!-- Newsletter Column -->
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3">VIP Launch Alerts</h4>
+          <p class="text-slate-400 text-xs mb-3">Subscribe for early access firmware betas and product releases.</p>
+          <form onsubmit="handleNewsletter(event)" class="flex flex-col space-y-2">
+            <input type="email" required placeholder="Enter your email" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-aura-cyan">
+            <button type="submit" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition">
+              Subscribe
+            </button>
+            <div id="newsletterSuccess" class="hidden text-emerald-400 text-[11px] font-semibold">You're on the priority list!</div>
+          </form>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800/80 pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px]">
+        <div>© 2026 Aura Mobile Technologies Inc. All rights reserved.</div>
+        <div class="flex space-x-6 mt-4 sm:mt-0">
+          <a href="#" class="hover:text-slate-400">Terms</a>
+          <a href="#" class="hover:text-slate-400">Security</a>
+          <a href="#" class="hover:text-slate-400">Patents</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Audio Synthesizer Library (Tone.js) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+
+  <script>
+    // --- 1. Interactive 3D Phone Tilt Parallax Controller ---
+    const phone = document.getElementById('interactivePhone');
+    let isPhoneHovered = false;
+
+    if (phone) {
+      const handleMove = (e) => {
+        const rect = phone.getBoundingClientRect();
+        const clientX = e.clientX || (e.touches && e.touches[0].clientX);
+        const clientY = e.clientY || (e.touches && e.touches[0].clientY);
+        
+        if (!clientX || !clientY) return;
+
+        const x = clientX - (rect.left + rect.width / 2);
+        const y = clientY - (rect.top + rect.height / 2);
+
+        // Normalize between -15deg and +15deg
+        const rotateY = (x / (rect.width / 2)) * 14;
+        const rotateX = -(y / (rect.height / 2)) * 14;
+
+        phone.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+      };
+
+      const resetTilt = () => {
+        phone.style.transform = `rotateX(0deg) rotateY(0deg)`;
+      };
+
+      phone.addEventListener('mousemove', handleMove);
+      phone.addEventListener('mouseleave', resetTilt);
+      phone.addEventListener('touchmove', handleMove, { passive: true });
+      phone.addEventListener('touchend', resetTilt);
+    }
+
+    // Live clock on phone status bar
+    function updateClock() {
+      const clockEl = document.getElementById('liveClock');
+      if (clockEl) {
+        const now = new Date();
+        clockEl.innerText = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // --- 2. Interactive Color Customizer Logic ---
+    const colorData = {
+      black: {
+        name: "Phantom Black",
+        desc: "Deep, ultra-dense obsidian coating with a micro-etched matte finish that completely resists smudges and glare.",
+        bgStyle: "#0c1017",
+        borderStyle: "#334155",
+        glow: "rgba(0, 242, 254, 0.25)"
+      },
+      gray: {
+        name: "Titanium Gray",
+        desc: "Precision vapor-deposited brushed titanium alloy with raw metallic edge chamfers and cool undertones.",
+        bgStyle: "#334155",
+        borderStyle: "#94a3b8",
+        glow: "rgba(148, 163, 184, 0.35)"
+      },
+      blue: {
+        name: "Aurora Blue",
+        desc: "Prismatic ceramic crystalline matrix shifting from deep marine navy to vibrant cyan when reflecting light.",
+        bgStyle: "#0c4a6e",
+        borderStyle: "#38bdf8",
+        glow: "rgba(14, 165, 233, 0.45)"
+      },
+      gold: {
+        name: "Starlight Gold",
+        desc: "Warm satin champaign finish embedded with micron-scale glass flakes for an ethereal luxury luster.",
+        bgStyle: "#78350f",
+        borderStyle: "#fbbf24",
+        glow: "rgba(245, 158, 11, 0.4)"
+      }
+    };
+
+    let activeColor = 'black';
+
+    function selectColor(colorKey) {
+      activeColor = colorKey;
+      const data = colorData[colorKey];
+      if (!data) return;
+
+      // Update text
+      document.getElementById('colorNameDisplay').innerText = data.name;
+      document.getElementById('colorDescDisplay').innerText = data.desc;
+      document.getElementById('summaryColorName').innerText = data.name;
+
+      // Update Preview Box
+      const frame = document.getElementById('colorPhoneFrame');
+      frame.style.background = data.bgStyle;
+      frame.style.borderColor = data.borderStyle;
+
+      const shadow = document.getElementById('colorShadowGlow');
+      shadow.style.backgroundColor = data.glow;
+
+      // Update summary dot
+      const summaryDot = document.getElementById('summaryColorDot');
+      summaryDot.style.background = data.bgStyle;
+      summaryDot.style.borderColor = data.borderStyle;
+
+      // Update button borders
+      document.querySelectorAll('.color-btn').forEach(btn => {
+        if (btn.dataset.color === colorKey) {
+          btn.classList.add('border-aura-cyan');
+          btn.classList.remove('border-slate-700');
+        } else {
+          btn.classList.remove('border-aura-cyan');
+          btn.classList.add('border-slate-700');
+        }
+      });
+    }
+
+    // --- 3. Camera Before / After Comparison Slider ---
+    function updateCompareSlider(val) {
+      const beforeWrapper = document.getElementById('beforeImageWrapper');
+      const handle = document.getElementById('sliderHandle');
+      if (beforeWrapper && handle) {
+        beforeWrapper.style.width = `${val}%`;
+        handle.style.left = `${val}%`;
+      }
+    }
+
+    // --- 4. Feature Showcase Tab Switching ---
+    function switchTab(tabId) {
+      // Hide all panes
+      document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
+      // Show targeted
+      const targetPane = document.getElementById(`tabContent-${tabId}`);
+      if (targetPane) targetPane.classList.remove('hidden');
+
+      // Reset button styles
+      document.querySelectorAll('.feature-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gradient-to-r', 'from-aura-cyan', 'to-blue-500', 'text-black', 'shadow-md');
+        btn.classList.add('text-slate-400');
+      });
+
+      // Highlight active button
+      const activeBtn = document.getElementById(`tabBtn-${tabId}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('text-slate-400');
+        activeBtn.classList.add('bg-gradient-to-r', 'from-aura-cyan', 'to-blue-500', 'text-black', 'shadow-md');
+      }
+    }
+
+    // --- 5. Interactive Pricing & Storage Calculator ---
+    let basePrice = 999;
+    let hasCarePlan = false;
+
+    function selectStorage(capacity, price) {
+      basePrice = price;
+
+      // Style active button
+      document.querySelectorAll('.storage-btn').forEach(btn => {
+        btn.classList.remove('border-aura-cyan');
+        btn.classList.add('border-slate-800');
+      });
+
+      const activeBtn = document.getElementById(`storageBtn-${capacity}`);
+      if (activeBtn) {
+        activeBtn.classList.add('border-aura-cyan');
+        activeBtn.classList.remove('border-slate-800');
+      }
+
+      updatePricingCalculation();
+    }
+
+    function toggleCarePlan() {
+      const checkbox = document.getElementById('auracareCheckbox');
+      hasCarePlan = checkbox ? checkbox.checked : false;
+      updatePricingCalculation();
+    }
+
+    function updatePricingCalculation() {
+      const total = basePrice + (hasCarePlan ? 129 : 0);
+      const monthly = (total / 24).toFixed(2);
+
+      document.getElementById('totalPriceDisplay').innerText = `$${total}`;
+      document.getElementById('monthlyFinanceDisplay').innerText = `$${monthly}/mo.`;
+    }
+
+    function handlePreorderClick() {
+      const feedback = document.getElementById('preorderFeedback');
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function handleNewsletter(e) {
+      e.preventDefault();
+      const msg = document.getElementById('newsletterSuccess');
+      if (msg) msg.classList.remove('hidden');
+    }
+
+    // --- 6. Web Audio API Acoustic Demos (Tone.js) ---
+    let synth = null;
+    let isPlayingDemo = false;
+
+    function initToneSynth() {
+      if (!synth && window.Tone) {
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: "sine" },
+          envelope: { attack: 0.05, decay: 0.2, sustain: 0.4, release: 1.2 }
+        }).toDestination();
+        synth.volume.value = -8;
+      }
+    }
+
+    function togglePhoneDemoAudio() {
+      try {
+        if (window.Tone) {
+          Tone.start();
+          initToneSynth();
+          const btnText = document.getElementById('audioBtnText');
+          if (btnText) {
+            btnText.innerText = "Playing 3D Chime...";
+            synth.triggerAttackRelease(["C4", "E4", "G4", "B4"], "2n");
+            setTimeout(() => {
+              btnText.innerText = "Play Spatial Sound";
+            }, 1800);
+          }
+        }
+      } catch (e) {
+        console.log("Audio not allowed or supported without user tap", e);
+      }
+    }
+
+    function playAcousticSample() {
+      try {
+        if (window.Tone) {
+          Tone.start();
+          initToneSynth();
+          const notes = ["D4", "F#4", "A4", "D5", "F#5"];
+          notes.forEach((note, idx) => {
+            synth.triggerAttackRelease(note, "4n", Tone.now() + idx * 0.14);
+          });
+        }
+      } catch(err) {
+        console.log(err);
+      }
+    }
+  </script>
+</body>
+</html>
