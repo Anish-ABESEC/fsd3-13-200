@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portal Login — Apex Scholars Academy</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  <\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="courses.html" class="flex items-center space-x-3 group">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl shadow-md">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 tracking-tight leading-none">
+              APEX<span class="text-blue-600">SCHOLARS</span>
+            </div>
+            <div class="text-[11px] text-slate-500 font-medium tracking-wider uppercase mt-1">
+              Excellence Tuition & Prep Academy
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm text-slate-600">
+          <a href="courses.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-book-open text-xs mr-1.5"></i>Courses
+          </a>
+          <a href="pricing.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-tags text-xs mr-1.5"></i>Price Detail
+          </a>
+          <a href="feedback.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-comments text-xs mr-1.5"></i>Feedback
+          </a>
+          <a href="register.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-user-plus text-xs mr-1.5"></i>Registration
+          </a>
+          <a href="login.html" class="px-3.5 py-2 rounded-lg transition text-blue-600 bg-blue-50 font-semibold">
+            <i class="fa-solid fa-right-to-bracket text-xs mr-1.5"></i>Student Login
+          </a>
+        </nav>
+
+        <div class="hidden sm:flex items-center space-x-3">
+          <a href="register.html" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md transition">
+            Enroll for 2026-27
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="flex-grow">
+    
+      <section class="min-h-[75vh] flex items-center justify-center py-16 px-4">
+        <div class="max-w-md w-full bg-white rounded-3xl border border-slate-200 p-8 sm:p-10 shadow-xl">
+          
+          <!-- Portal Header -->
+          <div class="text-center mb-8">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-brand-600 text-white flex items-center justify-center text-2xl shadow-lg shadow-brand-600/30 mb-3">
+              <i class="fa-solid fa-lock"></i>
+            </div>
+            <h2 class="text-2xl font-bold font-display text-slate-900">Apex Portal Login</h2>
+            <p class="text-xs text-slate-500 mt-1">Access attendance records, video lectures &amp; test scores.</p>
+          </div>
+
+          <!-- Role Selector Tab -->
+          <div class="grid grid-cols-2 gap-1 bg-slate-100 p-1 rounded-xl mb-6 text-xs font-semibold">
+            <button type="button" onclick="setLoginRole('student')" id="btnRoleStudent" class="py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">
+              <i class="fa-solid fa-user-graduate mr-1"></i> Student
+            </button>
+            <button type="button" onclick="setLoginRole('parent')" id="btnRoleParent" class="py-2 rounded-lg text-slate-500 hover:text-slate-900 transition">
+              <i class="fa-solid fa-user-tie mr-1"></i> Parent
+            </button>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1" id="loginIdLabel">Student Enrollment ID / Email *</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-xs">
+                  <i class="fa-solid fa-id-badge"></i>
+                </span>
+                <input type="text" id="loginUsername" required="" placeholder="e.g. APX-2026-4401 or email" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none">
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label class="text-xs font-semibold text-slate-700">Password / PIN *</label>
+                <a href="javascript:void(0)" onclick="forgotPasswordMock()" class="text-[11px] text-brand-600 hover:underline">Forgot?</a>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 text-xs">
+                  <i class="fa-solid fa-key"></i>
+                </span>
+                <input type="password" id="loginPassword" required="" placeholder="••••••••" class="w-full pl-9 pr-10 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none">
+                <button type="button" onclick="togglePasswordVis()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 text-xs hover:text-slate-600">
+                  <i class="fa-regular fa-eye" id="eyeIcon"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between text-xs text-slate-600">
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" class="w-4 h-4 rounded text-brand-600 focus:ring-0">
+                <span class="ml-2">Remember credentials</span>
+              </label>
+              <a href="javascript:void(0)" onclick="sendOtpMock()" class="text-brand-600 hover:underline">Login with OTP</a>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md transition active:scale-95">
+              Sign In to Dashboard
+            </button>
+          </form>
+
+          <!-- Mock Notification message -->
+          <div id="loginAlert" class="hidden mt-4 p-3 rounded-xl text-xs"></div>
+
+          <!-- Quick Test Credentials Box -->
+          <div class="mt-6 pt-6 border-t border-slate-100 text-center">
+            <span class="text-[11px] text-slate-400">Demo Testing Credentials:</span>
+            <div class="mt-2 inline-flex items-center space-x-2 text-[11px] bg-slate-100 px-3 py-1.5 rounded-lg font-mono text-slate-700">
+              <span>ID: <strong class="text-brand-600">student@apex.edu</strong></span>
+              <span>•</span>
+              <span>Pass: <strong class="text-brand-600">apex2026</strong></span>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">
+              Don't have an enrollment ID?
+              <a href="register.html" onclick="event.preventDefault(); navigateTo('register')" class="text-brand-600 font-semibold hover:underline">Apply for Admission</a>
+            </p>
+          </div>
+
+        </div>
+      </section>
+    
+  </main>
+
+  <!-- SHARED FOOTER WITH SOCIAL MEDIA ICONS -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">APEX<span class="text-blue-500">SCHOLARS</span></span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm">
+            Empowering students with personalized instruction, foundation STEM mastery, board examination excellence, and elite competitive exam ranks since 2012.
+          </p>
+          <div class="pt-2">
+            <span class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-2.5">Follow Our Community</span>
+            <div class="flex items-center space-x-3">
+              <a href="https://facebook.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://twitter.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://instagram.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://youtube.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-youtube"></i></a>
+              <a href="https://linkedin.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://whatsapp.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Tuition Pages</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Courses Catalog</a></li>
+            <li><a href="pricing.html" class="hover:text-blue-400">Fee & Pricing Plans</a></li>
+            <li><a href="register.html" class="hover:text-blue-400">Student Registration</a></li>
+            <li><a href="login.html" class="hover:text-blue-400">Portal Login</a></li>
+            <li><a href="feedback.html" class="hover:text-blue-400">Parent & Student Feedback</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Specialized Wings</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Class 9th & 10th ICSE/CBSE</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">IIT-JEE Physics & Math</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">NEET Medical Biology</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">Kids Coding & AI</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Academy Campus</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-location-dot mt-0.5 text-blue-500"></i><span>Apex Knowledge Tower, 4th Floor, Tech Hub Avenue, New Delhi</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-phone text-blue-500"></i><span>+91 (011) 4802-9900</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-envelope text-blue-500"></i><span>admissions@apexscholars.edu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-4">
+        <div>© 2026 Apex Scholars Tuition Academy Inc. All rights reserved.</div>
+        <div class="flex items-center space-x-6">
+          <a href="#" class="hover:text-slate-400">Terms of Admission</a>
+          <a href="#" class="hover:text-slate-400">Refund Policy</a>
+          <a href="#" class="hover:text-slate-400">Student Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Price Details & Fees — Apex Scholars Academy</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  <\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="courses.html" class="flex items-center space-x-3 group">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl shadow-md">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 tracking-tight leading-none">
+              APEX<span class="text-blue-600">SCHOLARS</span>
+            </div>
+            <div class="text-[11px] text-slate-500 font-medium tracking-wider uppercase mt-1">
+              Excellence Tuition & Prep Academy
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm text-slate-600">
+          <a href="courses.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-book-open text-xs mr-1.5"></i>Courses
+          </a>
+          <a href="pricing.html" class="px-3.5 py-2 rounded-lg transition text-blue-600 bg-blue-50 font-semibold">
+            <i class="fa-solid fa-tags text-xs mr-1.5"></i>Price Detail
+          </a>
+          <a href="feedback.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-comments text-xs mr-1.5"></i>Feedback
+          </a>
+          <a href="register.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-user-plus text-xs mr-1.5"></i>Registration
+          </a>
+          <a href="login.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-right-to-bracket text-xs mr-1.5"></i>Student Login
+          </a>
+        </nav>
+
+        <div class="hidden sm:flex items-center space-x-3">
+          <a href="register.html" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md transition">
+            Enroll for 2026-27
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="flex-grow">
+    
+      <section class="bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-950 text-white py-16 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+          <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-4">
+            <i class="fa-solid fa-shield-halved"></i>
+            <span>Transparent Pricing • Zero Hidden Costs</span>
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Tuition Fee Packages &amp; Installments</h1>
+          <p class="mt-4 text-base sm:text-lg text-slate-300 max-w-2xl mx-auto">
+            Choose between flexible monthly installments, semester terms, or save up to 15% with annual upfront enrollment. Merit scholarships up to 40% available.
+          </p>
+        </div>
+      </section>
+
+      <!-- Pricing Plans Section -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          
+          <!-- Plan 1 -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Starter Foundation</span>
+              <h3 class="text-2xl font-bold font-display text-slate-900 mt-2">Monthly Installment</h3>
+              <p class="text-xs text-slate-500 mt-2">Pay as you learn. No lock-in contracts.</p>
+
+              <div class="my-6">
+                <span class="text-4xl font-extrabold text-slate-900">$130</span>
+                <span class="text-xs text-slate-500">/ month</span>
+              </div>
+
+              <div class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> 3 Live Sessions Weekly (6 Hours)</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Digital Study PDF Booklets</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Bi-weekly Chapter Evaluation Tests</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Dedicated WhatsApp Doubt Group</div>
+                <div class="flex items-center text-slate-400"><i class="fa-solid fa-xmark text-slate-300 mr-2.5"></i> Printed Hardcopy Question Banks</div>
+                <div class="flex items-center text-slate-400"><i class="fa-solid fa-xmark text-slate-300 mr-2.5"></i> 1-on-1 Personal Master Mentor</div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <a href="register.html" onclick="event.preventDefault(); navigateTo('register')" class="w-full block text-center py-3 rounded-xl border border-brand-600 text-brand-600 font-semibold text-xs hover:bg-brand-50 transition">
+                Enroll Monthly
+              </a>
+            </div>
+          </div>
+
+          <!-- Plan 2: Featured -->
+          <div class="bg-gradient-to-b from-brand-900 to-indigo-950 text-white rounded-3xl p-8 shadow-2xl relative flex flex-col justify-between transform lg:-translate-y-2 border-2 border-brand-500">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-400 to-amber-500 text-brand-950 font-bold text-[11px] uppercase tracking-wider px-3.5 py-1 rounded-full shadow">
+              Most Popular Choice
+            </div>
+
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-brand-300">Annual Comprehensive</span>
+              <h3 class="text-2xl font-bold font-display text-white mt-2">Full Year Scholar Pass</h3>
+              <p class="text-xs text-slate-300 mt-2">Complete academic year with board &amp; competitive prep.</p>
+
+              <div class="my-6">
+                <span class="text-4xl font-extrabold text-white">$1,250</span>
+                <span class="text-xs text-slate-300">/ academic year</span>
+                <div class="text-[11px] text-emerald-400 font-medium mt-1">Saves $310 compared to monthly plan</div>
+              </div>
+
+              <div class="space-y-3 text-xs text-slate-200 border-t border-slate-700 pt-6">
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> 5 Live Classes Weekly (12 Hours)</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> All 8 Printed Textbook Modules Delivered Home</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> Unlimited Live 1-on-1 Doubt Sessions</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> Complete National Test Series + AI Analytics</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> Monthly Parent Counseling &amp; Rank Tracking</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-400 mr-2.5"></i> Full Exam Revision Crash Course Included</div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <a href="register.html" onclick="event.preventDefault(); navigateTo('register')" class="w-full block text-center py-3.5 rounded-xl bg-gradient-to-r from-brand-500 to-indigo-500 text-white font-bold text-xs hover:scale-[1.02] shadow-lg shadow-brand-500/40 transition">
+                Secure Scholar Pass
+              </a>
+            </div>
+          </div>
+
+          <!-- Plan 3 -->
+          <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm hover:shadow-xl transition flex flex-col justify-between">
+            <div>
+              <span class="text-xs uppercase tracking-wider font-bold text-slate-500">Elite 1-on-1</span>
+              <h3 class="text-2xl font-bold font-display text-slate-900 mt-2">Private Mentorship</h3>
+              <p class="text-xs text-slate-500 mt-2">Bespoke personalized curriculum &amp; schedule.</p>
+
+              <div class="my-6">
+                <span class="text-4xl font-extrabold text-slate-900">$2,400</span>
+                <span class="text-xs text-slate-500">/ year</span>
+              </div>
+
+              <div class="space-y-3 text-xs text-slate-600 border-t border-slate-100 pt-6">
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> 100% Dedicated Single-Student Tutor</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Custom Timetable matching School Schedule</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Guaranteed Grade Improvement Protocol</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Elite Olympiad / Ivy League Admissions guidance</div>
+                <div class="flex items-center"><i class="fa-solid fa-check text-emerald-500 mr-2.5"></i> Direct 24/7 Phone &amp; Zoom Line to Tutor</div>
+              </div>
+            </div>
+
+            <div class="mt-8">
+              <a href="register.html" onclick="event.preventDefault(); navigateTo('register')" class="w-full block text-center py-3 rounded-xl border border-slate-800 text-slate-800 hover:bg-slate-900 hover:text-white font-semibold text-xs transition">
+                Inquire For Mentorship
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Interactive Fee & Scholarship Calculator -->
+        <div class="mt-16 bg-white rounded-3xl border border-slate-200 p-8 sm:p-12 shadow-md">
+          <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+              <span class="text-xs uppercase font-bold tracking-widest text-brand-600">Smart Estimator</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">Estimate Your Net Tuition Fee</h2>
+              <p class="text-xs text-slate-500 mt-2">Calculate discounts based on your grade percentage or sibling concession.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-6 rounded-2xl border border-slate-200/80">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Select Course Stream</label>
+                <select id="calcCourse" onchange="calculateTuition()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="1200">Secondary STEM Pinnacle ($1,200/yr)</option>
+                  <option value="1950">JEE Masterclass Prime ($1,950/yr)</option>
+                  <option value="1850">NEET Medical Excellence ($1,850/yr)</option>
+                  <option value="850">Python &amp; AI Kids ($850/cohort)</option>
+                  <option value="1350">Commerce &amp; CA Prep ($1,350/yr)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Previous Class Exam Score</label>
+                <select id="calcScore" onchange="calculateTuition()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-brand-500 outline-none">
+                  <option value="0.25">Above 95% (25% Merit Scholarship)</option>
+                  <option value="0.15">90% - 94.9% (15% Merit Scholarship)</option>
+                  <option value="0.10">80% - 89.9% (10% Scholarship)</option>
+                  <option value="0.00">Below 80% (Regular Fee)</option>
+                </select>
+              </div>
+
+              <div class="md:col-span-2 flex items-center justify-between pt-2">
+                <label class="inline-flex items-center text-xs text-slate-700 cursor-pointer">
+                  <input type="checkbox" id="calcSibling" onchange="calculateTuition()" class="w-4 h-4 rounded text-brand-600 focus:ring-0">
+                  <span class="ml-2 font-medium">Sibling studying with Apex (Extra 5% Concession)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Calculated Summary Display -->
+            <div class="mt-6 p-6 rounded-2xl bg-brand-50 border border-brand-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-slate-500">Effective Annual Fee after Merit Concession:</span>
+                <div class="text-3xl font-extrabold text-brand-700" id="calcFinalFee">$900.00</div>
+                <div class="text-[11px] text-emerald-600 font-medium" id="calcSavings">You save $300.00 with your applied discounts!</div>
+              </div>
+              <button onclick="navigateTo('register')" class="px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs shadow-md transition">
+                Apply with this Scholarship
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    
+  </main>
+
+  <!-- SHARED FOOTER WITH SOCIAL MEDIA ICONS -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">APEX<span class="text-blue-500">SCHOLARS</span></span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm">
+            Empowering students with personalized instruction, foundation STEM mastery, board examination excellence, and elite competitive exam ranks since 2012.
+          </p>
+          <div class="pt-2">
+            <span class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-2.5">Follow Our Community</span>
+            <div class="flex items-center space-x-3">
+              <a href="https://facebook.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://twitter.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://instagram.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://youtube.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-youtube"></i></a>
+              <a href="https://linkedin.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://whatsapp.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Tuition Pages</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Courses Catalog</a></li>
+            <li><a href="pricing.html" class="hover:text-blue-400">Fee & Pricing Plans</a></li>
+            <li><a href="register.html" class="hover:text-blue-400">Student Registration</a></li>
+            <li><a href="login.html" class="hover:text-blue-400">Portal Login</a></li>
+            <li><a href="feedback.html" class="hover:text-blue-400">Parent & Student Feedback</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Specialized Wings</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Class 9th & 10th ICSE/CBSE</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">IIT-JEE Physics & Math</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">NEET Medical Biology</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">Kids Coding & AI</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Academy Campus</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-location-dot mt-0.5 text-blue-500"></i><span>Apex Knowledge Tower, 4th Floor, Tech Hub Avenue, New Delhi</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-phone text-blue-500"></i><span>+91 (011) 4802-9900</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-envelope text-blue-500"></i><span>admissions@apexscholars.edu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-4">
+        <div>© 2026 Apex Scholars Tuition Academy Inc. All rights reserved.</div>
+        <div class="flex items-center space-x-6">
+          <a href="#" class="hover:text-slate-400">Terms of Admission</a>
+          <a href="#" class="hover:text-slate-400">Refund Policy</a>
+          <a href="#" class="hover:text-slate-400">Student Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

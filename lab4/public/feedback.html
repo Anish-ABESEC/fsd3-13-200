@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews & Feedback — Apex Scholars Academy</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff', 100: '#dbeafe', 500: '#2563eb', 600: '#1d4ed8', 700: '#1e40af', 900: '#0f172a',
+            }
+          }
+        }
+      }
+    }
+  <\/script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3, h4, .font-display { font-family: 'Outfit', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen">
+
+  <!-- NAVBAR -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="courses.html" class="flex items-center space-x-3 group">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-xl shadow-md">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-slate-900 tracking-tight leading-none">
+              APEX<span class="text-blue-600">SCHOLARS</span>
+            </div>
+            <div class="text-[11px] text-slate-500 font-medium tracking-wider uppercase mt-1">
+              Excellence Tuition & Prep Academy
+            </div>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center space-x-1 lg:space-x-2 font-medium text-sm text-slate-600">
+          <a href="courses.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-book-open text-xs mr-1.5"></i>Courses
+          </a>
+          <a href="pricing.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-tags text-xs mr-1.5"></i>Price Detail
+          </a>
+          <a href="feedback.html" class="px-3.5 py-2 rounded-lg transition text-blue-600 bg-blue-50 font-semibold">
+            <i class="fa-solid fa-comments text-xs mr-1.5"></i>Feedback
+          </a>
+          <a href="register.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-user-plus text-xs mr-1.5"></i>Registration
+          </a>
+          <a href="login.html" class="px-3.5 py-2 rounded-lg transition hover:text-blue-600 hover:bg-slate-50">
+            <i class="fa-solid fa-right-to-bracket text-xs mr-1.5"></i>Student Login
+          </a>
+        </nav>
+
+        <div class="hidden sm:flex items-center space-x-3">
+          <a href="register.html" class="px-5 py-2.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-700 shadow-md transition">
+            Enroll for 2026-27
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE CONTENT -->
+  <main class="flex-grow">
+    
+      <section class="bg-gradient-to-br from-indigo-950 via-brand-900 to-slate-900 text-white py-16 px-4">
+        <div class="max-w-4xl mx-auto text-center">
+          <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-brand-400/20 text-brand-300 border border-brand-400/30 mb-4">
+            <i class="fa-solid fa-heart"></i>
+            <span>Student Voice &amp; Quality Standards</span>
+          </span>
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">Parent &amp; Student Feedback</h1>
+          <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Your insights allow us to continuously refine our teacher pedagogies, test analytics, and student support systems.
+          </p>
+        </div>
+      </section>
+
+      <!-- Feedback Form & Live Review Showcase Grid -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Feedback Submission Form -->
+          <div class="lg:col-span-6 bg-white rounded-3xl border border-slate-200 p-8 shadow-md">
+            <h2 class="text-2xl font-bold font-display text-slate-900">Share Your Experience</h2>
+            <p class="text-xs text-slate-500 mt-1">Both current students and parents are welcome to review.</p>
+
+            <form id="feedbackForm" onsubmit="handleFeedbackSubmit(event)" class="mt-6 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Your Full Name *</label>
+                  <input type="text" id="fbName" required="" placeholder="e.g. Dr. Ramesh Gupta" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">You Are A *</label>
+                  <select id="fbRole" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none bg-white">
+                    <option value="Parent">Parent</option>
+                    <option value="Student">Current Student</option>
+                    <option value="Alumnus">Alumnus / Past Student</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Associated Batch / Course *</label>
+                <select id="fbBatch" required="" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none bg-white">
+                  <option value="JEE Masterclass Prime">JEE Masterclass Prime</option>
+                  <option value="NEET Medical Excellence">NEET Medical Excellence</option>
+                  <option value="Secondary STEM Pinnacle">Secondary STEM Pinnacle</option>
+                  <option value="Middle School Foundation">Middle School Foundation</option>
+                  <option value="Coding &amp; Robotics">Coding &amp; Robotics</option>
+                </select>
+              </div>
+
+              <!-- Interactive Star Rating -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-2">Overall Academy Rating *</label>
+                <div class="flex items-center space-x-2 text-2xl text-slate-300 cursor-pointer" id="starRatingContainer">
+                  <i class="fa-solid fa-star transition hover:text-amber-400 text-amber-400" onclick="setRating(1)"></i>
+                  <i class="fa-solid fa-star transition hover:text-amber-400 text-amber-400" onclick="setRating(2)"></i>
+                  <i class="fa-solid fa-star transition hover:text-amber-400 text-amber-400" onclick="setRating(3)"></i>
+                  <i class="fa-solid fa-star transition hover:text-amber-400 text-amber-400" onclick="setRating(4)"></i>
+                  <i class="fa-solid fa-star transition hover:text-amber-400 text-amber-400" onclick="setRating(5)"></i>
+                </div>
+                <input type="hidden" id="fbRatingVal" value="5">
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Detailed Review / Suggestions *</label>
+                <textarea id="fbReviewText" rows="4" required="" placeholder="What did you appreciate most about our faculty, doubt sessions, or campus facilities?" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs shadow-md transition">
+                Submit Feedback Publicly
+              </button>
+
+              <div id="fbSuccessMsg" class="hidden p-3 bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs rounded-xl text-center">
+                Thank you! Your feedback has been verified and added to the testimonials below.
+              </div>
+            </form>
+          </div>
+
+          <!-- Existing Testimonials Wall -->
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="text-xl font-bold font-display text-slate-900">What Our Community Says</h3>
+              <div class="text-xs text-amber-500 font-bold flex items-center">
+                <i class="fa-solid fa-star mr-1"></i> 4.9 / 5.0 (480+ Reviews)
+              </div>
+            </div>
+
+            <!-- List of Reviews -->
+            <div class="space-y-4 max-h-[580px] overflow-y-auto pr-1" id="reviewsWall">
+              
+              <!-- Review 1 -->
+              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-brand-100 text-brand-700 font-bold text-xs flex items-center justify-center">
+                      SK
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">Sunita Kulkarni</div>
+                      <div class="text-[10px] text-slate-400">Mother of Rohit • Class 10 Board Batch</div>
+                    </div>
+                  </div>
+                  <div class="text-amber-400 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  "My son improved his science score from 68% to 94% in his pre-board exams! The teachers make concepts crystal clear and the regular Saturday doubt-clearing sessions made all the difference."
+                </p>
+              </div>
+
+              <!-- Review 2 -->
+              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">
+                      AM
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">Aniket Mehta</div>
+                      <div class="text-[10px] text-slate-400">Student • JEE Advanced AIR 412</div>
+                    </div>
+                  </div>
+                  <div class="text-amber-400 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  "Apex Academy's physics question sets are leagues ahead of standard textbooks. The mock exam AI breakdown accurately predicted my weak topics in rotational dynamics."
+                </p>
+              </div>
+
+              <!-- Review 3 -->
+              <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-xs flex items-center justify-center">
+                      VP
+                    </div>
+                    <div>
+                      <div class="text-xs font-bold text-slate-900">Dr. Vivek Patel</div>
+                      <div class="text-[10px] text-slate-400">Parent • NEET Medical Batch</div>
+                    </div>
+                  </div>
+                  <div class="text-amber-400 text-xs">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                  </div>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">
+                  "Transparent reporting on the parent portal allowed us to observe attendance and test curves in real-time. Truly professional tutoring setup."
+                </p>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+    
+  </main>
+
+  <!-- SHARED FOOTER WITH SOCIAL MEDIA ICONS -->
+  <footer class="bg-slate-950 text-slate-400 text-xs border-t border-slate-800 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white text-lg font-bold">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-display font-extrabold text-xl text-white">APEX<span class="text-blue-500">SCHOLARS</span></span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm">
+            Empowering students with personalized instruction, foundation STEM mastery, board examination excellence, and elite competitive exam ranks since 2012.
+          </p>
+          <div class="pt-2">
+            <span class="block text-[11px] font-semibold text-slate-300 uppercase tracking-wider mb-2.5">Follow Our Community</span>
+            <div class="flex items-center space-x-3">
+              <a href="https://facebook.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-facebook-f"></i></a>
+              <a href="https://twitter.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-sky-500 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-x-twitter"></i></a>
+              <a href="https://instagram.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-pink-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-instagram"></i></a>
+              <a href="https://youtube.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-youtube"></i></a>
+              <a href="https://linkedin.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-blue-700 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+              <a href="https://whatsapp.com" class="w-9 h-9 rounded-lg bg-slate-900 hover:bg-emerald-600 text-slate-300 hover:text-white flex items-center justify-center text-sm border border-slate-800 transition"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Tuition Pages</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Courses Catalog</a></li>
+            <li><a href="pricing.html" class="hover:text-blue-400">Fee & Pricing Plans</a></li>
+            <li><a href="register.html" class="hover:text-blue-400">Student Registration</a></li>
+            <li><a href="login.html" class="hover:text-blue-400">Portal Login</a></li>
+            <li><a href="feedback.html" class="hover:text-blue-400">Parent & Student Feedback</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Specialized Wings</h4>
+          <ul class="space-y-2">
+            <li><a href="courses.html" class="hover:text-blue-400">Class 9th & 10th ICSE/CBSE</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">IIT-JEE Physics & Math</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">NEET Medical Biology</a></li>
+            <li><a href="courses.html" class="hover:text-blue-400">Kids Coding & AI</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-xs uppercase tracking-wider mb-3.5">Academy Campus</h4>
+          <ul class="space-y-2.5 text-xs text-slate-400">
+            <li class="flex items-start space-x-2"><i class="fa-solid fa-location-dot mt-0.5 text-blue-500"></i><span>Apex Knowledge Tower, 4th Floor, Tech Hub Avenue, New Delhi</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-phone text-blue-500"></i><span>+91 (011) 4802-9900</span></li>
+            <li class="flex items-center space-x-2"><i class="fa-solid fa-envelope text-blue-500"></i><span>admissions@apexscholars.edu</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between text-slate-500 text-[11px] gap-4">
+        <div>© 2026 Apex Scholars Tuition Academy Inc. All rights reserved.</div>
+        <div class="flex items-center space-x-6">
+          <a href="#" class="hover:text-slate-400">Terms of Admission</a>
+          <a href="#" class="hover:text-slate-400">Refund Policy</a>
+          <a href="#" class="hover:text-slate-400">Student Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
