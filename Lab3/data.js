@@ -1,3 +1,6 @@
+
+//data.js
+
 export const reviews = [
   {
     id: 101,
